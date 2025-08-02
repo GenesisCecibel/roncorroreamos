@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>¿Nos odiamos un poquito menos el viernes 15?</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    color: #fff;
+  }
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(0,0,0,0.3);
+  }
+  .btn {
+    font-size: 1.5rem;
+    padding: 1rem 2rem;
+    margin: 0 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .btn-yes {
+    background-color: #ff3864;
+    color: white;
+  }
+  .btn-yes:hover {
+    background-color: #ff154e;
+  }
+  .btn-no {
+    background-color: #fff;
+    color: #ff3864;
+    font-weight: bold;
+    position: relative;
+  }
+  .btn-no:hover {
+    background-color: #ffe6e9;
+  }
+  .message {
+    font-size: 2rem;
+    text-shadow: 0 0 5px rgba(0,0,0,0.3);
+  }
+  #confetti-canvas {
+    position: fixed;
+    pointer-events: none;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 9999;
+  }
+</style>
+</head>
+<body>
+
+<div id="content">
+  <h1>¿Nos odiamos un poquito menos el viernes 15?</h1>
+  <button class="btn btn-yes" id="btnYes">Sí</button>
+  <button class="btn btn-no" id="btnNo">No</button>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+<audio id="audio" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/29/audio_43a1811d20.mp3?filename=romantic-13020.mp3" type="audio/mpeg" />
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  const btnYes = document.getElementById('btnYes');
+  const btnNo = document.getElementById('btnNo');
+  const content = document.getElementById('content');
+  const audio = document.getElementById('audio');
+  const confettiCanvas = document.getElementById('confetti-canvas');
+  const confetti = confettiCanvas.getContext('2d');
+
+  btnYes.addEventListener('click', () => {
+    content.innerHTML = '<h2>¡Sabía que dirías que sí! 💕</h2><h3>Te veo el viernes 💌</h3>';
+    audio.play();
+    startConfetti();
+  });
+
+  btnNo.addEventListener('mouseenter', () => {
+    const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+    btnNo.style.position = 'absolute';
+    btnNo.style.left = x + 'px';
+    btnNo.style.top = y + 'px';
+  });
+
+  btnNo.addEventListener('click', () => {
+    alert('Hmm... inténtalo de nuevo. Sé que quieres decir que sí 😒');
+  });
+
+  function startConfetti() {
+    var duration = 5000;
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+    function frame() {
+      confetti({
+        particleCount: 5,
+        ...defaults,
+        origin: { x: Math.random(), y: Math.random() - 0.2 }
+      });
+      if (Date.now() < animationEnd) {
+        requestAnimationFrame(frame);
+      }
+    }
+    frame();
+  }
+</script>
+
+</body>
+</html>
